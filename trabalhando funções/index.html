@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercícios - 5 Funções</title>
+</head>
+<body>
+
+<h1>Exercícios de Funções JavaScript</h1>
+<p><strong>Complete as 5 funções abaixo e teste com os valores indicados.</strong></p>
+
+<!-- 1 -->
+<div class="exercicio">
+    <br>
+    <input type="text" id="txtVogais" placeholder="Digite o texto...">
+    <button onclick="executarVogais()">Contar vogais</button>
+    <span class="resultado" id="resVogais">—</span>
+    <br>
+    <br>
+</div>
+
+<!-- 2 -->
+<div class="exercicio">
+    <br>
+    <input type="number" id="numFat"  min="0" style="width: 100px;">
+    <button onclick="executarFatorial()">Calcular fatorial</button>
+    <span class="resultado" id="resFat">—</span>
+    <br>
+    <br>
+</div>
+
+<!-- 3 -->
+<div class="exercicio">
+    <br>
+    <input type="number" id="temp" step="any"  style="width: 120px;">
+    <button onclick="executarCparaF()">°C → °F</button>
+    <button onclick="executarFparaC()">°F → °C</button>
+    <span class="resultado" id="resTemp">—</span>
+    <br>
+    <br>
+</div>
+
+<!-- 4 -->
+<div class="exercicio">
+    <br>
+    <input type="text" id="arrayMedia" placeholder="Ex: 10,12,15,19" style="width: 300px;">
+    <button onclick="executarMedia()">Calcular média</button>
+    <span class="resultado" id="resMedia">—</span>
+    <br>
+    <br>
+</div>
+
+<!-- 5 -->
+<div class="exercicio">
+    <br>
+    <input type="text" id="arrayPares" placeholder="Ex: 1,2,3,4,5,23" style="width: 500px;">
+    <button onclick="executarPares()">Filtrar pares</button>
+    <span class="resultado" id="resPares">—</span>
+    <br>
+    <br>
+</div>
+
+<script>
+
+// 1. Contar vogais
+function contarVogais(texto) {
+    return (texto.toLowerCase().match(/[aeiou]/g) || []).length;
+}
+
+function executarVogais() {
+    const texto = document.getElementById("txtVogais").value;
+    const qtd = contarVogais(texto);
+    document.getElementById("resVogais").textContent = qtd;
+}
+
+// 2. Fatorial
+function fatorial(n) {
+    if (n < 0) return "Número negativo inválido";
+    if (n === 0 || n === 1) return 1;
+    let resultado = 1;
+    for (let i = 2; i <= n; i++) {
+        resultado *= i;
+    }
+    return resultado;
+}
+
+function executarFatorial() {
+    const n = Number(document.getElementById("numFat").value);
+    const res = fatorial(n);
+    document.getElementById("resFat").textContent = res;
+}
+
+// 3. Conversores
+function celsiusParaFahrenheit(c) {
+    return (c * 9/5 + 32).toFixed(1);
+}
+
+function fahrenheitParaCelsius(f) {
+    return ((f - 32) * 5/9).toFixed(1);
+}
+
+function executarCparaF() {
+    const c = Number(document.getElementById("temp").value);
+    document.getElementById("resTemp").textContent = celsiusParaFahrenheit(c) + " °F";
+}
+
+function executarFparaC() {
+    const f = Number(document.getElementById("temp").value);
+    document.getElementById("resTemp").textContent = fahrenheitParaCelsius(f) + " °C";
+}
+
+// 4. Média
+function mediaArray(arr) {
+    if (!Array.isArray(arr) || arr.length === 0) return 0;
+    const soma = arr.reduce((acc, num) => acc + Number(num), 0);
+    return (soma / arr.length).toFixed(2);
+}
+
+function executarMedia() {
+    const texto = document.getElementById("arrayMedia").value;
+    const numeros = texto.split(',').map(n => n.trim()).filter(n => !isNaN(n) && n !== '');
+    const res = mediaArray(numeros);
+    document.getElementById("resMedia").textContent = res;
+}
+
+// 5. Apenas pares
+function retornaPares(arr) {
+    return arr.filter(n => Number(n) % 2 === 0);
+}
+
+function executarPares() {
+    const texto = document.getElementById("arrayPares").value;
+    const numeros = texto.split(',').map(n => n.trim()).filter(n => !isNaN(n) && n !== '');
+    const pares = retornaPares(numeros);
+    document.getElementById("resPares").textContent = pares.length > 0 ? pares.join(", ") : "nenhum par";
+}
+
+</script>
+
+</body>
+</html>
